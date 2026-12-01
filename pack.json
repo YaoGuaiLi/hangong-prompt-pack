@@ -1,0 +1,6 @@
+{
+  "name": "hangong-prompt-pack",
+  "version": "0.1.0",
+  "description": "汉宫提示词仓库：中性系统提示词载荷包。按「载荷让模型做什么」分域组织，与供应商/模型无关。hangong 网关投递器通过 scripts/sync-pack.mjs 拉取本包。",
+  "license": "MIT"
+}
