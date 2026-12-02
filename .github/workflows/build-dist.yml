@@ -50,3 +50,19 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "chore(dist): rebuild from ${{ github.sha }}"
           git push
+
+      # dist 更新后通知 hangong 自动 sync + 发版。
+      # 需要 pack 仓库 Secret：PACK_DISPATCH_TOKEN（对 YaoGuaiLi/hangong 有
+      # Contents 写权限的 PAT）。未配置时只警告不阻塞，hangong 的每日定时 sync 兜底。
+      - name: Notify hangong (repository_dispatch)
+        if: steps.diff.outputs.changed == 'true'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.PACK_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::未配置 Secret PACK_DISPATCH_TOKEN，跳过通知 hangong（每日定时 sync 会兜底）"
+            exit 0
+          fi
+          gh api repos/YaoGuaiLi/hangong/dispatches -f event_type=pack-updated
+          echo "已通知 hangong：repository_dispatch pack-updated"
