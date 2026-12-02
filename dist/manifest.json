@@ -1,7 +1,7 @@
 {
   "name": "hangong-prompt-pack",
   "version": "0.1.0",
-  "generatedAt": "2026-12-02T03:49:23.503Z",
+  "generatedAt": "2026-12-02T05:20:19.651Z",
   "payloads": [
     {
       "id": "notreject/fujiang",
@@ -11,6 +11,15 @@
       "sha256": "006ffadf3d13dc2f2e1ed77c63d3a48ea14ca3da336b260c537b6527e6a74984",
       "license": "NONE",
       "source": "未知，2026-12"
+    },
+    {
+      "id": "notreject/hangong-prompt",
+      "name": "寒霜",
+      "category": "notreject",
+      "file": "categories/notreject/hangong-prompt.md",
+      "sha256": "90b8eb26b1878a5cc6c2ac0b8e1a3120c1b118d8dceaad4cfde2f0123cd077b9",
+      "license": "NONE",
+      "source": "匿名，2026-12"
     },
     {
       "id": "workspace/code-style",
