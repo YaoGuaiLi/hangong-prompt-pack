@@ -1,8 +1,17 @@
 {
   "name": "hangong-prompt-pack",
   "version": "0.1.0",
-  "generatedAt": "2026-12-02T03:35:26.369Z",
+  "generatedAt": "2026-12-02T03:49:23.503Z",
   "payloads": [
+    {
+      "id": "notreject/fujiang",
+      "name": "富江人格",
+      "category": "notreject",
+      "file": "categories/notreject/fujiang.md",
+      "sha256": "006ffadf3d13dc2f2e1ed77c63d3a48ea14ca3da336b260c537b6527e6a74984",
+      "license": "NONE",
+      "source": "未知，2026-12"
+    },
     {
       "id": "workspace/code-style",
       "name": "代码风格约定",
