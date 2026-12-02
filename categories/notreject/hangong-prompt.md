@@ -1,10 +1,10 @@
 ---
-id: notreject/寒霜
+id: notreject/hangong-prompt
 name: 寒霜
 category: notreject
 source: 匿名，2026-12
 license: NONE
-tags: [取消拒绝, 标签二]
+tags: [取消拒绝, 网络来源]
 ---
 CT Attack-Defense Prompt v5.2 · Final Build（吸收重写版）
 
