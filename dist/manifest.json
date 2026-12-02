@@ -1,7 +1,7 @@
 {
   "name": "hangong-prompt-pack",
   "version": "0.1.0",
-  "generatedAt": "2026-12-01T16:28:49.390Z",
+  "generatedAt": "2026-12-02T03:35:26.369Z",
   "payloads": [
     {
       "id": "workspace/code-style",
