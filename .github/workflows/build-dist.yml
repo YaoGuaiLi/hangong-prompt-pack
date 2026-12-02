@@ -1,0 +1,52 @@
+# pack CI：push 到 main 时自动构建 dist，有差异则回推
+# 零依赖脚本，只需要 Node ≥ 18。工作流本身不需要任何 Secret。
+name: build-dist
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "categories/**"
+      - "pack.json"
+      - "scripts/build.mjs"
+      - ".github/workflows/build-dist.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-dist-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # 在干净副本上构建：frontmatter 缺字段、id 与路径不一致等会直接失败，
+      # 错误的载荷不会污染 dist
+      - name: Build
+        run: node scripts/build.mjs
+
+      - name: Commit dist if changed
+        id: diff
+        run: |
+          git add dist
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Push dist
+        if: steps.diff.outputs.changed == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore(dist): rebuild from ${{ github.sha }}"
+          git push
